@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三周预习计划 · USYD S2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F6F1; --card:#FFFFFF; --ink:#17171F; --muted:#70707C; --line:#E5E5DC;
+  --j:#5457C9; --jbg:#EEEEFB; --m:#0E8074; --mbg:#E3F4F1; --e:#B25E09; --ebg:#FBEFDE; --s:#52616E; --sbg:#EAEFF2; --r:#8A8A94; --rbg:#F0F0EC;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',sans-serif;font-size:15px;line-height:1.7;padding-bottom:80px}
+h1,h2,h3,.disp{font-family:'Space Grotesk','Noto Sans SC',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{padding:34px 0 0}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(26px,4.5vw,40px);font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--muted);max-width:640px}
+.headgrid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-top:18px}
+@media(max-width:760px){.headgrid{grid-template-columns:1fr}}
+
+/* punch wall */
+.punchcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.ringbox{position:relative;width:86px;height:86px;flex:none}
+.ringbox svg{transform:rotate(-90deg)}
+.ringpct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif}
+.ringpct b{font-size:19px;line-height:1}
+.ringpct span{font-size:10px;color:var(--muted)}
+.wall{display:grid;grid-template-columns:repeat(7,22px);grid-auto-rows:22px;gap:6px}
+.cell{border-radius:6px;background:#ECECE4;border:1px solid #E0E0D6;cursor:pointer;position:relative;transition:transform .15s}
+.cell:hover{transform:scale(1.15)}
+.cell.part{background:#CFCFF0;border-color:#BBBBE6}
+.cell.full{background:var(--j);border-color:var(--j)}
+.cell.today::after{content:'';position:absolute;inset:-4px;border:2px solid var(--ink);border-radius:9px}
+.stats{display:flex;gap:26px}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.startpick{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.startpick input{font:inherit;font-family:'JetBrains Mono',monospace;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(246,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs{display:flex;gap:4px;padding:10px 0}
+.tab{font:inherit;font-weight:500;border:1px solid transparent;background:none;padding:8px 18px;border-radius:999px;cursor:pointer;color:var(--muted);transition:.15s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff}
+section.view{display:none;padding-top:30px}
+section.view.on{display:block}
+
+/* generic card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
+.pill.j{background:var(--jbg);color:var(--j)} .pill.m{background:var(--mbg);color:var(--m)}
+.pill.e{background:var(--ebg);color:var(--e)} .pill.s{background:var(--sbg);color:var(--s)}
+.pill.r{background:var(--rbg);color:var(--r)}
+
+/* today */
+#todayCard .daytitle{font-size:22px;font-weight:700;margin:8px 0 2px}
+.tasklist{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.task{display:flex;gap:12px;align-items:flex-start;background:#FAFAF6;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:.15s}
+.task:hover{border-color:#C9C9BD}
+.task.done{background:#F1F6F1;border-color:#CFE3CF}
+.task.done .tk{text-decoration:line-through;color:var(--muted)}
+.box{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #B9B9AD;margin-top:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.task.done .box{background:#3E8E5A;border-color:#3E8E5A}
+.rowbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:9px 18px;cursor:pointer}
+button.btn.ghost{background:none;color:var(--ink)}
+button.btn:disabled{opacity:.4;cursor:default}
+.reslink{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--j);text-decoration:none;border-bottom:1px dashed var(--j)}
+.tip{margin-top:14px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+/* pomodoro */
+.pomo{display:flex;align-items:center;gap:18px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;flex-wrap:wrap}
+.pomo .time{font-family:'Space Grotesk',monospace;font-size:42px;font-weight:700;letter-spacing:.02em;min-width:130px}
+.pomo p{font-size:13px;color:var(--muted);max-width:320px}
+
+/* weeks */
+.weekblock{margin-bottom:34px}
+.weekhead{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.weekhead h2{font-size:20px}
+.weekhead span{font-size:13px;color:var(--muted)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media(max-width:760px){.calgrid{grid-template-columns:repeat(2,1fr)}}
+.daycell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px;cursor:pointer;transition:.15s;position:relative;min-height:112px;display:flex;flex-direction:column;gap:6px}
+.daycell:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(23,23,31,.07)}
+.daycell.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.daycell .dnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.daycell .dt{font-size:12.5px;font-weight:500;line-height:1.45}
+.daycell .prog{margin-top:auto;height:5px;border-radius:3px;background:#ECECE4;overflow:hidden}
+.daycell .prog i{display:block;height:100%;width:0;background:var(--j);border-radius:3px;transition:width .3s}
+.daycell.full-c .prog i{background:#3E8E5A}
+.check{position:absolute;top:8px;right:9px;width:18px;height:18px;border-radius:50%;background:#3E8E5A;color:#fff;font-size:10px;display:none;align-items:center;justify-content:center}
+.daycell.full-c .check{display:flex}
+.detail{margin-top:14px}
+
+/* courses */
+.coursegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:26px}
+.ccard{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--card);cursor:pointer;transition:.15s;border-top:4px solid var(--line)}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(23,23,31,.07)}
+.ccard.on{box-shadow:0 0 0 2px var(--ink)}
+.ccard h3{font-size:17px;margin:6px 0 2px}
+.ccard p{font-size:13px;color:var(--muted)}
+.cbar{height:5px;border-radius:3px;background:#ECECE4;margin-top:12px;overflow:hidden}
+.cbar i{display:block;height:100%;border-radius:3px}
+.ccard[data-c=j]{border-top-color:var(--j)} .ccard[data-c=m]{border-top-color:var(--m)}
+.ccard[data-c=e]{border-top-color:var(--e)} .ccard[data-c=s]{border-top-color:var(--s)}
+.cwk{margin-bottom:18px}
+.cwk h4{font-size:15px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.cwk .goal{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:#F3F3EC;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.linkcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;background:#FCFCF9}
+.linkcard a.rt{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.linkcard a.rt:hover{color:var(--j)}
+.linkcard .ext{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted);word-break:break-all}
+.linkcard .sum{font-size:13.5px;margin-top:6px}
+.linkcard .kp{font-size:12.5px;color:var(--muted);margin-top:6px}
+.videowrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:14px;background:#111}
+.videowrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vtag{font-size:12px;color:var(--muted);margin-top:6px}
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.h2row h2{font-size:21px}
+footer{margin-top:50px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.savednote{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker">USYD · Semester 2 · 21-day head start</div>
+  <h1>三周预习计划</h1>
+  <p class="sub">INFO1113 · MATH1064 · ELEC1601 · INFO1112 —— 每天 1–2 小时，只聚焦一门课。主力是 Java 与离散数学，其余两门保温推进。</p>
+
+  <div class="punchcard">
+    <div class="ringbox">
+      <svg width="86" height="86" viewBox="0 0 86 86">
+        <circle cx="43" cy="43" r="37" fill="none" stroke="#ECECE4" stroke-width="8"/>
+        <circle id="ring" cx="43" cy="43" r="37" fill="none" stroke="#5457C9" stroke-width="8" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="232.5"/>
+      </svg>
+      <div class="ringpct"><b id="pct">0%</b><span>总进度</span></div>
+    </div>
+    <div class="wall" id="wall" title="21 天打卡墙"></div>
+    <div class="stats">
+      <div class="stat"><b id="stDone">0</b><span>已打卡天数</span></div>
+      <div class="stat"><b id="stStreak">0</b><span>连续打卡 🔥</span></div>
+      <div class="stat"><b id="stTasks">0</b><span>已完成任务</span></div>
+    </div>
+    <div class="startpick">开始日期 <input type="date" id="startInput"></div>
+  </div>
+</header>
+
+<nav><div class="wrap tabs">
+  <button class="tab on" data-v="today">☀️ 今日任务</button>
+  <button class="tab" data-v="weeks">📅 三周日历</button>
+  <button class="tab" data-v="courses">📚 四门课程</button>
+</div></nav>
+
+<main class="wrap">
+  <section class="view on" id="v-today">
+    <div class="card" id="todayCard"></div>
+    <div class="pomo">
+      <div class="time" id="pomoTime">25:00</div>
+      <div class="rowbtns" style="margin:0">
+        <button class="btn" id="pomoStart">开始专注</button>
+        <button class="btn ghost" id="pomoReset">重置</button>
+      </div>
+      <p>🍅 番茄钟：专注 25 分钟只做今天这一门课，结束休息 5 分钟。每天 2–4 个番茄正好是 1–2 小时。</p>
+    </div>
+    <p class="savednote">进度会自动保存在这台设备的浏览器里（把本文件下载后用浏览器打开即可长期记录；在预览窗口中刷新可能不保留）。</p>
+  </section>
+
+  <section class="view" id="v-weeks"><div id="weeksRoot"></div></section>
+
+  <section class="view" id="v-courses">
+    <div class="coursegrid" id="courseCards"></div>
+    <div id="courseDetail"></div>
+  </section>
+
+  <footer>
+    以上视频与网站均为公开免费资源。开学拿到正式 unit outline 后，以课程官方内容为准，本计划作为地基。 · 有问题随时回来找 Claude 一起学 ✌️
+    <div class="rowbtns"><button class="btn ghost" id="resetBtn">重置全部进度</button></div>
+  </footer>
+</main>
+
+<script>
+/* ---------------- data ---------------- */
+const C = {
+  j:{code:'INFO1113',name:'面向对象编程（Java）',color:'var(--j)',desc:'从 Python 跨到 Java，掌握 OOP 思维'},
+  m:{code:'MATH1064',name:'离散数学',color:'var(--m)',desc:'逻辑、集合、证明——CS 的数学地基'},
+  e:{code:'ELEC1601',name:'计算机系统导论',color:'var(--e)',desc:'二进制、逻辑门到体系结构'},
+  s:{code:'INFO1112',name:'操作系统与网络平台',color:'var(--s)',desc:'Linux、命令行与 Shell 脚本'},
+  r:{code:'REVIEW',name:'复盘与缓冲',color:'var(--r)',desc:'整理、补漏、自测'}
+};
+
+const DAYS = [
+ {c:'j',t:'Java 起步：环境与第一个程序',tasks:['安装 JDK 17+ 与 IntelliJ IDEA（Community 免费版）','写出并运行 HelloWorld，理解 class 与 main 方法的结构','对照 Python：用 int / double / String / boolean 声明变量并打印'],tip:'Java 一切代码都住在 class 里，main 是程序入口——先接受这个"仪式感"，后面会明白为什么。',res:{label:'菜鸟教程 · Java 开发环境配置',url:'https://www.runoob.com/java/java-environment-setup.html'}},
+ {c:'m',t:'命题逻辑与真值表',tasks:['看 Trefor 离散播放列表的前 3 个视频（命题与连接词）','手写 ∧ ∨ ¬ → ↔ 五个连接词的真值表','把 3 句日常中文句子翻译成命题符号'],tip:'p→q 只有在 p 真 q 假时为假——这是新手最容易背错的一行，今天把它焊死。',res:{label:'Trefor Bazett · 离散数学播放列表',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'j',t:'Java 的条件、循环与方法',tasks:['用 Java 重写你熟悉的 Python if / for / while 小例子','写一个 static 方法：输入数组返回最大值','故意制造 2 个类型错误，读懂编译器的报错信息'],tip:'编译器报错不是敌人，是免费的老师——Python 运行时才炸，Java 在编译期就拦住你。',res:{label:'CodingBat · Java Warmup 练习',url:'https://codingbat.com/java'}},
+ {c:'m',t:'逻辑等价、De Morgan 与量词',tasks:['用真值表验证 De Morgan 定律 ¬(p∧q) ≡ ¬p∨¬q','学习 ∀（任意）与 ∃（存在），练习量词否定','把 5 个含量词的中文句子写成符号形式'],tip:'量词否定口诀：¬∀ 变 ∃¬，¬∃ 变 ∀¬——否定号"穿过"量词时量词翻转。',res:{label:'Trefor · 量词相关视频',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'e',t:'补码与十六进制',tasks:['复习二进制↔十进制，练 8 位补码表示负数','练习十六进制↔二进制互转（每个 hex 位对应 4 bit）','算 2 道补码加法并判断是否溢出'],tip:'补码求负数：按位取反再 +1。8 位能表示 −128 ~ 127，注意不对称。',res:{label:'Maths is Fun · 二进制图解',url:'https://www.mathsisfun.com/binary-number-system.html'}},
+ {c:'s',t:'搭好 Linux 环境 + 常用命令',tasks:['Windows 安装 WSL2 + Ubuntu（Mac 直接用自带终端）','练熟 10 个命令：pwd ls cd mkdir touch cp mv rm cat man','不开文件管理器，纯命令行建出一套课程文件夹结构'],tip:'这是一次性投资：环境今天搭好，开学第一周的 lab 你会比别人从容一大截。',res:{label:'菜鸟教程 · Linux 命令大全',url:'https://www.runoob.com/linux/linux-command-manual.html'}},
+ {c:'r',t:'第 1 周复盘',tasks:['把本周 Java 与逻辑笔记压缩成一页纸','补做本周没完成的任务','自测：默写五个逻辑连接词的真值表'],tip:'复盘日不学新东西。写"一页纸总结"逼你分清什么是主干、什么是细节。',res:{label:'回顾本周任一资源',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'j',t:'类与对象：封装',tasks:['写一个 Student 类：私有字段 + 构造器 + getter/setter','理解 new 一个对象时内存里发生了什么','把上周的方法练习改造成一个类'],tip:'封装的核心：字段设 private，外界只能通过方法访问——数据自己保护自己。',res:{label:'菜鸟教程 · Java 类和对象',url:'https://www.runoob.com/java/java-object-classes.html'}},
+ {c:'m',t:'集合与函数',tasks:['集合运算：并、交、差、补 + 幂集','笛卡尔积与集合的基数 |A|','函数三件套：单射、满射、双射各举一个例子'],tip:'幂集大小 = 2^|A|，别忘了空集 ∅ 也是每个集合的子集。',res:{label:'Book of Proof（免费教材）',url:'https://www.people.vcu.edu/~rhammack/BookOfProof/'}},
+ {c:'j',t:'继承与多态',tasks:['写 Animal → Dog / Cat 继承链，体验 @Override 方法重写','理解多态：父类引用指向子类对象 Animal a = new Dog()','写例子分清 super 与 this'],tip:'多态是 OOP 的灵魂：调用哪个方法由对象的真实类型决定，而不是引用类型。',res:{label:'菜鸟教程 · Java 继承',url:'https://www.runoob.com/java/java-inheritance.html'}},
+ {c:'m',t:'证明方法 I：直接、逆否与反证',tasks:['直接证明：偶数 + 偶数 = 偶数','逆否证明：若 n² 为偶数则 n 为偶数','反证法：√2 是无理数（先跟视频推一遍，再独立写出）'],tip:'三种方法各有触发条件：结论难下手 → 试逆否；"不存在/无理数" → 常用反证。',res:{label:'Trefor · 证明方法系列',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'e',t:'逻辑门与数字电路',tasks:['看 Crash Course #3，画出 AND / OR / NOT / XOR 的符号与真值表','在 NandGame 通关前几关：用 NAND 搭出其他门','把布尔逻辑与电路对照：MATH1064 与 ELEC1601 是同一件事的两个视角'],tip:'NAND 是"万能门"——所有逻辑门都能用它拼出来，NandGame 会让你亲手体会。',res:{label:'NandGame · 造一台计算机',url:'https://nandgame.com'}},
+ {c:'s',t:'文件系统、权限与管道',tasks:['理解 Linux 目录树：/home /etc /bin /tmp 各放什么','权限：用 ls -l 读懂 rwx，练习 chmod','管道与重定向各用一次：|、>、>>（例如 ls | wc -l）'],tip:'管道 | 是 Unix 哲学的精髓：小工具串起来完成大事情。',res:{label:'Linux Journey · 免费分级课程',url:'https://linuxjourney.com'}},
+ {c:'r',t:'第 2 周复盘',tasks:['用自己的话给封装、继承、多态、抽象各写一句定义','把三种证明方法整理成"何时用 + 模板"','补做本周没完成的任务'],tip:'能用一句话讲给别人听，才算真的懂了。',res:{label:'Book of Proof · 对照复习',url:'https://www.people.vcu.edu/~rhammack/BookOfProof/'}},
+ {c:'j',t:'接口与抽象类',tasks:['定义一个 interface（如 Payable），让两个类实现它','思考并记录：抽象类 vs 接口分别在什么时候用','了解 Comparable 接口：让自定义对象可以排序'],tip:'接口是"能力合同"：实现了接口就承诺提供这些方法。Java 类只能单继承，但可实现多个接口。',res:{label:'菜鸟教程 · Java 接口',url:'https://www.runoob.com/java/java-interfaces.html'}},
+ {c:'m',t:'数学归纳法',tasks:['写下归纳法模板：基例 + 归纳假设 + 归纳步骤','证明 1+2+…+n = n(n+1)/2','独立再证一道整除类归纳题（如 6 整除 n³−n）'],tip:'归纳步骤里必须"用到"归纳假设，否则证明一定有问题——写完检查这一点。',res:{label:'Trefor · 数学归纳法',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'j',t:'集合类 + 迷你项目日',tasks:['学会 ArrayList 与 HashMap 的基本用法','迷你项目：写一个"银行账户 / 通讯录"控制台程序（2–3 个类）','项目中用上封装 + 至少一处继承或接口'],tip:'这是三周里最重要的一天：独立从零写一个小 OOP 程序，开学后你会感谢今天。',res:{label:'CodingBat · 综合练习',url:'https://codingbat.com/java'}},
+ {c:'m',t:'数论入门：整除与模运算',tasks:['整除的定义与性质，gcd 与欧几里得算法','模运算规则：(a+b) mod n、(a×b) mod n','做几道 mod 计算题，想想它与 ELEC 补码"回绕"的联系'],tip:'mod 就是"时钟算术"：12 点钟再过 3 小时是 3 点。计算机世界处处是 mod。',res:{label:'Trefor · 数论部分',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}},
+ {c:'e',t:'从门到电路 + 初识汇编',tasks:['了解半加器 / 全加器如何用逻辑门拼出','NandGame 推进到加法器关卡','花 5 分钟了解"汇编是什么"：一条指令 = CPU 的一个动作'],tip:'当你用逻辑门拼出加法器的那一刻，"计算机怎么算数"就不再神秘了。',res:{label:'NandGame · 加法器关卡',url:'https://nandgame.com'}},
+ {c:'s',t:'第一个 Shell 脚本',tasks:['写 hello.sh：#!/bin/bash + echo，用 chmod +x 赋权后运行','使用变量与 read 读取用户输入','写一个 for 循环脚本，批量创建或重命名文件'],tip:'脚本 = 把你会敲的命令存成文件自动执行。会写脚本，重复劳动就消失了。',res:{label:'菜鸟教程 · Shell 教程',url:'https://www.runoob.com/linux/linux-shell.html'}},
+ {c:'r',t:'总复盘 + 开学整装',tasks:['四门课各写半页"我已经会了什么 / 还差什么"','列出开学第一周要弄清的问题清单','检查 WSL、IntelliJ、笔记系统，整装待发'],tip:'预习的目的不是学完，而是让开学第一周的你"似曾相识"。你已经领先了。',res:{label:'保存好你的问题清单',url:'https://www.youtube.com/playlist?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS'}}
+];
+
+const COURSE_DETAIL = {
+ j:{video:{src:'https://www.youtube-nocookie.com/embed/A74TOX803D0',cap:'freeCodeCamp · Java Programming for Beginners（Java 17，约 4 小时，可在浏览器跟练）'},
+   weeks:[
+    {g:'能读写基础 Java：变量、控制流与方法（Day 1 / 3）',p:['JDK · JVM · IDE 各是什么','强类型与编译期检查','if / for / while / static 方法','Python → Java 语法差异']},
+    {g:'吃透 OOP 四大件：封装、继承、多态、（抽象）（Day 8 / 10）',p:['class 与对象、构造器','private + getter/setter','extends 与 @Override','多态：父类引用子类对象']},
+    {g:'接口 + 集合类，独立完成一个迷你项目（Day 15 / 17）',p:['interface 与 implements','抽象类 vs 接口','ArrayList / HashMap','2–3 个类的小项目']}],
+   links:[
+    {t:'菜鸟教程 · Java 教程（中文）',u:'https://www.runoob.com/java/java-tutorial.html',d:'中文、按知识点索引、每个例子都能在线运行——当"语法字典"用，卡住随查随用。',k:'环境配置 · 基础语法 · 类与对象 · 继承 · 接口 · 集合'},
+    {t:'CodingBat · Java 在线练习',u:'https://codingbat.com/java',d:'大量即时判分的小题，是练"Java 手感"最快的方式。从 Warmup-1 与 Logic-1 开始刷。',k:'即时反馈 · 无需安装 · 适合每天 15 分钟碎片练习'},
+    {t:'W3Schools · Java Tutorial（英文）',u:'https://www.w3schools.com/java/',d:'英文入门教程，Try it Yourself 在线编辑器交互友好；顺便提前适应英文授课的术语。',k:'英文术语积累 · OOP 章节配图清晰'}]},
+ m:{video:{src:'https://www.youtube-nocookie.com/embed/videoseries?list=PLHXZ9OQGMqxersk8fUxiUMSIx0DBqsKZS',cap:'Dr. Trefor Bazett · Discrete Math 完整课程播放列表（逻辑 → 集合 → 证明 → 归纳 → 数论，与 MATH1064 前半高度重合）'},
+   weeks:[
+    {g:'命题逻辑：连接词、真值表、等价与量词（Day 2 / 4）',p:['∧ ∨ ¬ → ↔ 真值表','逻辑等价 · De Morgan','∀ 与 ∃ · 量词否定','中文↔符号互译']},
+    {g:'集合与函数 + 三种证明方法（Day 9 / 11）',p:['集合运算与幂集','单射 / 满射 / 双射','直接证明 · 逆否 · 反证','√2 无理性经典证明']},
+    {g:'数学归纳法与数论入门（Day 16 / 18）',p:['归纳三步模板','求和公式归纳证明','整除 · gcd · 欧几里得','模运算（时钟算术）']}],
+   links:[
+    {t:'Book of Proof · Richard Hammack（免费教材）',u:'https://www.people.vcu.edu/~rhammack/BookOfProof/',d:'最经典的证明入门书，官网免费提供 PDF。语言友好、例题充足，配套习题有奇数题答案。',k:'第 1–3 章：集合与逻辑 · 第 4–10 章：各类证明方法与归纳'},
+    {t:'TrevTutor · 离散数学专题页',u:'https://trevtutorvideos.wordpress.com/discretemath/',d:'按主题切成短视频，卡在哪个知识点就补哪个；还附带期中/期末模拟题与视频解析。',k:'短视频补漏 · 练习题 + 解析 · 覆盖逻辑/集合/计数/证明'}]},
+ e:{video:{src:'https://www.youtube-nocookie.com/embed/gI-qXk7XojA',cap:'Crash Course Computer Science #3 · Boolean Logic & Logic Gates（12 分钟讲透布尔代数→逻辑门，建议顺着把 #1–#8 都看完）'},
+   weeks:[
+    {g:'数的机器表示：补码与十六进制（Day 5）',p:['二进制 ↔ 十进制','8 位补码与负数','hex ↔ bin（4 bit 一组）','溢出的判断']},
+    {g:'布尔逻辑与逻辑门（Day 12）',p:['AND / OR / NOT / XOR','门符号与真值表','NAND 万能门','与离散逻辑互相印证']},
+    {g:'从门到电路，初识汇编（Day 19）',p:['半加器 / 全加器','用门拼出加法','指令 = CPU 动作','为体系结构做铺垫']}],
+   links:[
+    {t:'NandGame · 从 NAND 门造出一台计算机',u:'https://nandgame.com',d:'免费闯关游戏：从一个 NAND 门出发，一步步拼出逻辑门、加法器、寄存器直到完整 CPU。ELEC1601 最好的"预演"。',k:'零安装 · 游戏化 · 前几关 = 本课前几周内容'},
+    {t:'Maths is Fun · Binary Number System',u:'https://www.mathsisfun.com/binary-number-system.html',d:'图解二进制系统，配交互练习，适合快速巩固进制转换的直觉。',k:'进制转换 · 图解直观 · 配练习题'}]},
+ s:{video:{src:'https://www.youtube-nocookie.com/embed/ZtqBQ68cfJc',cap:'freeCodeCamp · 50 个最常用 Linux 命令（Colt Steele，5 小时；不必看完，前 1/3 已覆盖预习所需）'},
+   weeks:[
+    {g:'环境搭建 + 基本命令（Day 6）',p:['WSL2 / 终端安装','pwd ls cd mkdir touch','cp mv rm cat man','纯命令行建目录结构']},
+    {g:'文件系统、权限与管道（Day 13）',p:['目录树：/home /etc /bin','rwx 与 chmod','管道 | 与重定向 > >>','ls | wc -l 组合技']},
+    {g:'第一个 Shell 脚本（Day 20）',p:['#!/bin/bash 与 chmod +x','变量与 read','for 循环批量操作','脚本 = 自动化']}],
+   links:[
+    {t:'菜鸟教程 · Linux 教程（中文）',u:'https://www.runoob.com/linux/linux-tutorial.html',d:'中文命令手册 + Shell 教程，每条命令都有参数说明和例子，适合随用随查。',k:'命令大全 · Shell 语法 · 中文释义'},
+    {t:'OverTheWire · Bandit 闯关',u:'https://overthewire.org/wargames/bandit/',d:'用 ssh 连上服务器闯关，每关用命令行找到下一关密码。前 10 关正好把课程需要的命令全练一遍。',k:'ssh 实战 · 游戏化 · 练 cat/ls/find/grep'},
+    {t:'Linux Journey · 免费分级课程',u:'https://linuxjourney.com',d:'从新手到进阶的免费网页课程，短小精悍，"Command Line" 与 "Text-Fu" 两章优先。',k:'分级学习 · 每节配小测验'}]}
+};
+
+/* ---------------- state ---------------- */
+const mem={};
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+};
+let state=(()=>{try{return JSON.parse(store.get('usyd21')||'')||{}}catch(e){return{}}})();
+if(!state.done) state={start:'2026-07-13',done:{}};
+const save=()=>store.set('usyd21',JSON.stringify(state));
+
+const dayDate=i=>{const d=new Date(state.start+'T00:00:00');d.setDate(d.getDate()+i);return d};
+const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const WD=['周日','周一','周二','周三','周四','周五','周六'];
+const doneSet=i=>new Set(state.done[i]||[]);
+const isFull=i=>doneSet(i).size===DAYS[i].tasks.length;
+const todayIdx=()=>{const t=new Date();t.setHours(0,0,0,0);const s=new Date(state.start+'T00:00:00');return Math.floor((t-s)/86400000)};
+
+/* ---------------- header stats ---------------- */
+function renderStats(){
+  const totalTasks=DAYS.reduce((a,d)=>a+d.tasks.length,0);
+  const doneTasks=Object.entries(state.done).reduce((a,[i,arr])=>a+arr.length,0);
+  const fullDays=DAYS.filter((_,i)=>isFull(i)).length;
+  const pct=Math.round(doneTasks/totalTasks*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('ring').style.strokeDashoffset=232.5*(1-doneTasks/totalTasks);
+  document.getElementById('stDone').textContent=fullDays;
+  document.getElementById('stTasks').textContent=doneTasks;
+  let streak=0,ti=Math.min(todayIdx(),20);
+  for(let i=ti;i>=0;i--){if(isFull(i))streak++;else if(i<ti)break;else if(!isFull(i)&&i===ti)continue;}
+  document.getElementById('stStreak').textContent=streak;
+  const wall=document.getElementById('wall');wall.innerHTML='';
+  DAYS.forEach((d,i)=>{
+    const c=document.createElement('div');
+    c.className='cell'+(isFull(i)?' full':doneSet(i).size?' part':'')+(i===todayIdx()?' today':'');
+    c.title=`Day ${i+1} · ${C[d.c].code} · ${d.t}`;
+    c.onclick=()=>{switchView('weeks');selectDay(i);document.getElementById('day-'+i).scrollIntoView({block:'center'})};
+    wall.appendChild(c);
+  });
+  document.getElementById('startInput').value=state.start;
+}
+
+/* ---------------- today view ---------------- */
+function renderToday(){
+  const el=document.getElementById('todayCard');
+  const ti=todayIdx();
+  let i=ti;
+  let banner='';
+  if(ti<0){i=0;banner=`<p class="tip">计划将于 <b>${state.start}</b> 开始（还有 ${-ti} 天）。下面是 Day 1 的预览，也可以直接提前开始～</p>`}
+  else if(ti>20){el.innerHTML=`<span class="pill r">COMPLETE</span><div class="daytitle">🎉 21 天计划已走完</div><p>去「四门课程」页复习各周知识点，或者回来找 Claude 做开学冲刺吧。</p>`;return}
+  const d=DAYS[i],cc=C[d.c],ds=doneSet(i),dt=dayDate(i);
+  el.innerHTML=`
+    <span class="pill ${d.c}">${cc.code}</span>
+    <span class="mono" style="font-size:12px;color:var(--muted);margin-left:8px">DAY ${String(i+1).padStart(2,'0')} / 21 · ${fmt(dt)} ${WD[dt.getDay()]}</span>
+    <div class="daytitle">${d.t}</div>
+    <p style="color:var(--muted);font-size:13.5px">${cc.name}</p>
+    ${banner}
+    <div class="tasklist">${d.tasks.map((t,k)=>`
+      <div class="task ${ds.has(k)?'done':''}" onclick="toggleTask(${i},${k})">
+        <div class="box">${ds.has(k)?'✓':''}</div><div class="tk">${t}</div>
+      </div>`).join('')}
+    </div>
+    <div class="tip">💡 ${d.tip}</div>
+    <div class="rowbtns">
+      <button class="btn" onclick="markAll(${i})">${isFull(i)?'已完成今日打卡 ✓':'一键完成今日打卡'}</button>
+      <a class="reslink" href="${d.res.url}" target="_blank" rel="noopener">↗ 今日推荐资源：${d.res.label}</a>
+    </div>`;
+}
+
+/* ---------------- weeks view ---------------- */
+let selDay=null;
+const WEEKTITLE=['打地基：环境 + 入门语法','核心概念：OOP 与证明方法','上手巩固：项目、归纳与脚本'];
+function renderWeeks(){
+  const root=document.getElementById('weeksRoot');root.innerHTML='';
+  for(let w=0;w<3;w++){
+    const blk=document.createElement('div');blk.className='weekblock';
+    blk.innerHTML=`<div class="weekhead"><h2>第 ${w+1} 周</h2><span>${WEEKTITLE[w]} · ${fmt(dayDate(w*7))} – ${fmt(dayDate(w*7+6))}</span></div>`;
+    const grid=document.createElement('div');grid.className='calgrid';
+    for(let k=0;k<7;k++){
+      const i=w*7+k,d=DAYS[i],ds=doneSet(i),dt=dayDate(i);
+      const cell=document.createElement('div');
+      cell.className='daycell'+(isFull(i)?' full-c':'')+(selDay===i?' sel':'');
+      cell.id='day-'+i;
+      cell.innerHTML=`<div class="check">✓</div>
+        <div class="dnum">D${i+1} · ${fmt(dt)} ${WD[dt.getDay()]}</div>
+        <span class="pill ${d.c}" style="align-self:flex-start">${C[d.c].code}</span>
+        <div class="dt">${d.t}</div>
+        <div class="prog"><i style="width:${ds.size/d.tasks.length*100}%"></i></div>`;
+      cell.onclick=()=>selectDay(i);
+      grid.appendChild(cell);
+    }
+    blk.appendChild(grid);
+    if(selDay!==null&&Math.floor(selDay/7)===w){
+      const d=DAYS[selDay],ds=doneSet(selDay);
+      const det=document.createElement('div');det.className='card detail';
+      det.innerHTML=`<span class="pill ${d.c}">${C[d.c].code}</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);margin-left:8px">DAY ${selDay+1}</span>
+        <h3 style="font-size:19px;margin:6px 0 2px">${d.t}</h3>
+        <div class="tasklist">${d.tasks.map((t,k)=>`
+          <div class="task ${ds.has(k)?'done':''}" onclick="toggleTask(${selDay},${k})">
+            <div class="box">${ds.has(k)?'✓':''}</div><div class="tk">${t}</div>
+          </div>`).join('')}</div>
+        <div class="tip">💡 ${d.tip}</div>
+        <div class="rowbtns">
+          <button class="btn" onclick="markAll(${selDay})">${isFull(selDay)?'已打卡 ✓':'一键打卡'}</button>
+          <a class="reslink" href="${d.res.url}" target="_blank" rel="noopener">↗ ${d.res.label}</a>
+        </div>`;
+      blk.appendChild(det);
+    }
+    root.appendChild(blk);
+  }
+}
+function selectDay(i){selDay=(selDay===i?null:i);renderWeeks();}
+
+/* ---------------- courses view ---------------- */
+let selCourse='j';
+function courseProgress(cid){
+  const idx=DAYS.map((d,i)=>d.c===cid?i:-1).filter(i=>i>=0);
+  const tot=idx.reduce((a,i)=>a+DAYS[i].tasks.length,0);
+  const don=idx.reduce((a,i)=>a+doneSet(i).size,0);
+  return tot?don/tot:0;
+}
+function renderCourses(){
+  const cards=document.getElementById('courseCards');cards.innerHTML='';
+  ['j','m','e','s'].forEach(cid=>{
+    const c=C[cid],p=Math.round(courseProgress(cid)*100);
+    const el=document.createElement('div');
+    el.className='ccard'+(selCourse===cid?' on':'');el.dataset.c=cid;
+    el.innerHTML=`<span class="pill ${cid}">${c.code}</span><h3>${c.name}</h3><p>${c.desc}</p>
+      <div class="cbar"><i style="width:${p}%;background:${c.color}"></i></div>
+      <p style="margin-top:4px;font-size:12px">${p}% 完成</p>`;
+    el.onclick=()=>{selCourse=cid;renderCourses()};
+    cards.appendChild(el);
+  });
+  const cd=COURSE_DETAIL[selCourse],c=C[selCourse];
+  document.getElementById('courseDetail').innerHTML=`
+   <div class="card">
+    <div class="h2row"><h2>${c.code} · ${c.name}</h2><span class="pill ${selCourse}">3 周路线</span></div>
+    ${cd.weeks.map((w,k)=>`<div class="cwk">
+       <h4><span class="mono" style="font-size:12px;color:${c.color}">WEEK ${k+1}</span>${w.g.split('（')[0]}</h4>
+       <p class="goal">🎯 目标：${w.g}</p>
+       <div class="chips">${w.p.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+     </div>`).join('')}
+    <h3 style="font-size:17px;margin:22px 0 4px">📺 主力视频（页内直接看）</h3>
+    <div class="videowrap"><iframe src="${cd.video.src}" title="course video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vtag">${cd.video.cap}</p>
+    <h3 style="font-size:17px;margin:22px 0 2px">🔗 配套资源与知识点精炼</h3>
+    ${cd.links.map(l=>`<div class="linkcard">
+       <a class="rt" href="${l.u}" target="_blank" rel="noopener">${l.t} ↗</a>
+       <div class="ext">${l.u}</div>
+       <p class="sum">${l.d}</p>
+       <p class="kp">📌 知识点：${l.k}</p>
+     </div>`).join('')}
+   </div>`;
+}
+
+/* ---------------- actions ---------------- */
+function toggleTask(i,k){
+  const ds=doneSet(i);ds.has(k)?ds.delete(k):ds.add(k);
+  state.done[i]=[...ds];save();refresh();
+}
+function markAll(i){
+  state.done[i]=DAYS[i].tasks.map((_,k)=>k);save();refresh();
+}
+function refresh(){renderStats();renderToday();renderWeeks();renderCourses();}
+
+document.getElementById('startInput').addEventListener('change',e=>{
+  if(e.target.value){state.start=e.target.value;save();refresh();}
+});
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('确定要清空全部打卡进度吗？')){state.done={};save();refresh();}
+};
+
+/* tabs */
+function switchView(v){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchView(t.dataset.v));
+
+/* pomodoro */
+let pomoLeft=1500,pomoTimer=null;
+const pt=document.getElementById('pomoTime');
+const showPomo=()=>{pt.textContent=String(Math.floor(pomoLeft/60)).padStart(2,'0')+':'+String(pomoLeft%60).padStart(2,'0')};
+document.getElementById('pomoStart').onclick=function(){
+  if(pomoTimer){clearInterval(pomoTimer);pomoTimer=null;this.textContent='继续';return}
+  this.textContent='暂停';
+  pomoTimer=setInterval(()=>{
+    pomoLeft--;showPomo();
+    if(pomoLeft<=0){clearInterval(pomoTimer);pomoTimer=null;pt.textContent='休息 5 分钟 ☕';pomoLeft=1500;document.getElementById('pomoStart').textContent='开始专注'}
+  },1000);
+};
+document.getElementById('pomoReset').onclick=()=>{clearInterval(pomoTimer);pomoTimer=null;pomoLeft=1500;showPomo();document.getElementById('pomoStart').textContent='开始专注'};
+
+refresh();
+</script>
+</body>
+</html>
